@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eceff3"/>
+    </radialGradient>
+    <linearGradient id="creamBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf6ee"/>
+      <stop offset="60%" stop-color="#efe8da"/>
+      <stop offset="100%" stop-color="#e2d9c8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1e293b" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M230 105 C240 60, 360 60, 370 105 L388 152 C350 175, 250 175, 212 152 Z" fill="#e8e0d0"/>
+    <path d="M245 102 C255 75, 345 75, 355 102 C345 138, 255 138, 245 102 Z" fill="#d5cbb8"/>
+    <path d="M200 145 L112 228 L88 395 L138 408 L175 268 L185 215 Z" fill="url(#creamBody)"/>
+    <path d="M400 145 L488 228 L512 395 L462 408 L425 268 L415 215 Z" fill="url(#creamBody)"/>
+    <rect x="86" y="388" width="54" height="26" rx="6" transform="rotate(14 113 401)" fill="#ddd3c0"/>
+    <rect x="460" y="388" width="54" height="26" rx="6" transform="rotate(-14 487 401)" fill="#ddd3c0"/>
+    <path d="M200 145 Q300 172 400 145 L425 225 L418 485 L182 485 L175 225 Z" fill="url(#creamBody)"/>
+    <rect x="182" y="468" width="236" height="32" rx="6" fill="#dfd5c3"/>
+    <path d="M276 154 L272 222" stroke="#1e40af" stroke-width="5" stroke-linecap="round"/>
+    <path d="M324 154 L328 222" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+    <path d="M215 375 L385 375 L402 456 L198 456 Z" fill="#e7decb" stroke="#d4c9b4" stroke-width="2"/>
+  </g>
+  <!-- Graphic: Graffiti Street Tiger -->
+  <g transform="translate(300,268)">
+    <!-- Spray Paint Splashes -->
+    <circle cx="-46" cy="-32" r="24" fill="#2563eb" opacity="0.25"/>
+    <circle cx="48" cy="22" r="28" fill="#f97316" opacity="0.28"/>
+    <path d="M-74 10 L-52 -14 L-40 16 L-18 -20 L0 12 L22 -18 L44 14 L68 -8 L58 34 L-62 34 Z" fill="#2563eb" opacity="0.22"/>
+    <!-- Tiger Face Shield -->
+    <polygon points="0,-64 56,-34 62,18 28,58 -28,58 -62,18 -56,-34" fill="#f97316" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Ears -->
+    <polygon points="-52,-32 -66,-64 -26,-52" fill="#2563eb" stroke="#111827" stroke-width="4"/>
+    <polygon points="52,-32 66,-64 26,-52" fill="#2563eb" stroke="#111827" stroke-width="4"/>
+    <!-- Stripes -->
+    <path d="M-48 -14 L-22 -8 M-52 8 L-28 12 M48 -14 L22 -8 M52 8 L28 12 M0 -58 L0 -32" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+    <!-- Eyes -->
+    <polygon points="-32,-10 -12,-2 -24,6" fill="#fef08a" stroke="#111827" stroke-width="3"/>
+    <polygon points="32,-10 12,-2 24,6" fill="#fef08a" stroke="#111827" stroke-width="3"/>
+    <!-- Muzzle & Fangs -->
+    <polygon points="-24,18 24,18 14,48 -14,48" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+    <polygon points="-8,18 8,18 0,29" fill="#111827"/>
+    <path d="M-14 34 L-8 44 L-2 34 M2 34 L8 44 L14 34" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+  </g>
+</svg>

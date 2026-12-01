@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eceff3"/>
+    </radialGradient>
+    <linearGradient id="capCrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c313a"/>
+      <stop offset="100%" stop-color="#13161b"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g filter="url(#shadow)" transform="translate(0,25)">
+    <!-- Crown -->
+    <path d="M138 308 C142 152, 232 118, 315 118 C406 118, 466 172, 468 308 Z" fill="url(#capCrown)"/>
+    <!-- Seam Lines -->
+    <path d="M315 118 C288 185, 282 245, 280 308" fill="none" stroke="#374151" stroke-width="3"/>
+    <path d="M315 118 C362 185, 378 245, 384 308" fill="none" stroke="#374151" stroke-width="3"/>
+    <!-- Top Button -->
+    <ellipse cx="315" cy="116" rx="16" ry="7" fill="#f97316"/>
+    <!-- Flat Snapback Visor -->
+    <path d="M126 306 C192 276, 360 282, 496 346 C446 392, 266 402, 134 334 C122 326, 118 312, 126 306 Z" fill="url(#visor)"/>
+    <path d="M138 314 C236 292, 374 304, 480 348" fill="none" stroke="#fed7aa" stroke-width="3" opacity="0.7"/>
+    <!-- 3D Embroidered Street Bolt / Crown Emblem -->
+    <g transform="translate(274,218)">
+      <polygon points="10,-46 -22,-2 4,-2 -10,44 34,-12 8,-12" fill="#f97316" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="-36" cy="-16" r="6" fill="#38bdf8"/>
+      <circle cx="44" cy="18" r="5" fill="#fde047"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دريب زون | DripZone — متجر ملابس وهوديز الرسومات للأولاد فقط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Amazon-Style Sticky Header -->
+  <header class="amz-header">
+    <div class="amz-nav-main">
+      <div class="container nav-main-inner">
+        <!-- Brand Logo -->
+        <button class="brand-logo" id="logoHomeBtn" type="button" aria-label="العودة للرئيسية">
+          <div class="brand-wordmark">
+            <span class="brand-ar">دريب زون</span>
+            <span class="brand-en">DripZone<span class="brand-tld">.eg</span></span>
+          </div>
+          <div class="brand-smile-wrap">
+            <svg class="brand-smile" viewBox="0 0 120 18" aria-hidden="true">
+              <path d="M8 4 Q60 18 110 4" fill="none" stroke="#ff9900" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M103 2 L113 4 L107 12" fill="none" stroke="#ff9900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="boys-only-tag">ولادي وبس ⚡</span>
+          </div>
+        </button>
+
+        <!-- Deliver To -->
+        <button class="nav-location" id="locationBtn" type="button">
+          <span class="loc-icon">📍</span>
+          <div class="loc-text">
+            <span class="loc-sub">التوصيل إلى</span>
+            <strong class="loc-city" id="selectedCityLabel">القاهرة</strong>
+          </div>
+        </button>
+
+        <!-- Amazon Search Bar -->
+        <form class="amz-search-bar" id="searchForm" autocomplete="off">
+          <select id="searchCategorySelect" aria-label="اختر القسم">
+            <option value="all">كل الأقسام</option>
+            <option value="hoodies">هوديز برسومات</option>
+            <option value="tshirts">تيشيرتات جرافيك</option>
+            <option value="jackets">جواكت وبومبر</option>
+            <option value="pants">بناطيل كارجو</option>
+            <option value="accessories">كابات وإكسسوارات</option>
+          </select>
+          <div class="search-input-wrap">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="ابحث عن هودي أنمي، تيشيرت بيكسل، جاكيت فاريستي..."
+              aria-label="ابحث في دريب زون"
+            />
+            <div class="search-suggestions hidden" id="searchSuggestions"></div>
+          </div>
+          <button type="submit" class="search-submit-btn" aria-label="بحث">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Nav Actions -->
+        <div class="nav-actions">
+          <button class="nav-action-btn" id="wishlistFilterBtn" type="button" title="المفضلة">
+            <span class="nav-action-sub">قائمتي</span>
+            <strong class="nav-action-main">❤️ المفضلة (<span id="wishlistCount">0</span>)</strong>
+          </button>
+
+          <button class="nav-action-btn" id="ordersModalBtn" type="button">
+            <span class="nav-action-sub">المرتجعات</span>
+            <strong class="nav-action-main">📦 طلباتي</strong>
+          </button>
+
+          <button class="nav-cart-btn" id="openCartBtn" type="button" aria-label="عربة التسوق">
+            <div class="cart-icon-wrap">
+              <span class="cart-badge" id="cartCountBadge">0</span>
+              <svg width="32" height="28" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h5l4 17h17l4-11H9"></path>
+                <circle cx="14" cy="27" r="2.5"></circle>
+                <circle cx="26" cy="27" r="2.5"></circle>
+              </svg>
+            </div>
+            <div class="cart-text-wrap">
+              <span class="cart-label">العربة</span>
+              <span class="cart-subtotal-mini" id="headerCartTotal">0 ج.م</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier 2 Sub-Navigation -->
+    <nav class="amz-nav-sub" aria-label="التصفح السريع">
+      <div class="container nav-sub-inner">
+        <button class="subnav-btn subnav-all" id="openDrawerMenuBtn" type="button">
+          <span>☰</span> الكل
+        </button>
+        <button class="subnav-btn" data-quick="deals" type="button">🔥 عروض اليوم</button>
+        <button class="subnav-btn" data-quick="bestseller" type="button">⭐ الأكثر مبيعاً</button>
+        <button class="subnav-btn" data-cat="hoodies" type="button">🧥 هوديز برسومات</button>
+        <button class="subnav-btn" data-cat="tshirts" type="button">👕 تيشيرتات جرافيك</button>
+        <button class="subnav-btn" data-cat="jackets" type="button">🔥 جواكت فاريستي</button>
+        <button class="subnav-btn" data-cat="pants" type="button">👖 بناطيل كارجو</button>
+        <button class="subnav-btn" data-cat="accessories" type="button">🧢 كابات</button>
+        <button class="subnav-btn" data-quick="prime" type="button">⚡ برايم سريع</button>
+        <div class="subnav-spacer"></div>
+        <div class="subnav-promo-pill">👕 أولادي فقط • سن 8 - 18 سنة • كود <strong>BOYS15</strong></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <!-- Hero Carousel + Overlapping Amazon 4-Card Showcase -->
+    <section class="hero-section">
+      <div class="hero-carousel" id="heroCarousel">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" data-slide="0">
+          <img src="images/hero-banner.jpg" alt="تشكيلة هوديز وملابس أولادي برسومات ستريت وير" class="hero-bg-img" />
+          <div class="hero-overlay"></div>
+          <div class="container hero-content">
+            <span class="hero-pill">⚡ كولكشن 2026 — ملابس أولادي فقط</span>
+            <h1>هوديز برسومات أسطورية تخطف الأنظار!</h1>
+            <p>أقوى تشكيلة هوديز، تيشيرتات جرافيك، جواكت فاريستي وبناطيل كارجو للأولاد والشباب بخامات قطن ثقيلة وطباعة لا تتقشر.</p>
+            <div class="hero-cta-row">
+              <button class="btn-amz-primary" id="heroShopHoodiesBtn" type="button">تسوق الهوديز الآن</button>
+              <button class="btn-amz-ghost" id="copyPromoHeroBtn" type="button">انسخ كود خصم 15%: BOYS15</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide" data-slide="1">
+          <div class="hero-gradient-bg hero-cyber-bg"></div>
+          <div class="container hero-content hero-split">
+            <div class="hero-split-text">
+              <span class="hero-pill">🎮 جرافيك أنمي وسايبربانك</span>
+              <h1>اطقم كاملة بستايل الشارع العالمي</h1>
+              <p>اختار من بين رسومات الساموراي، الميكا روبوت، رائد الفضاء، وألعاب البيكسل بمقاسات من 8 إلى 18 سنة.</p>
+              <div class="hero-cta-row">
+                <button class="btn-amz-primary" onclick="window.appFilterByCategory('hoodies')" type="button">استعرض كل الرسومات</button>
+              </div>
+            </div>
+            <div class="hero-split-visuals">
+              <img src="images/hoodie-cyber-samurai.jpg" alt="هودي الساموراي السيبراني" />
+              <img src="images/hoodie-anime-mecha.jpg" alt="هودي ميكا روبوت أنمي" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide" data-slide="2">
+          <div class="hero-gradient-bg hero-deals-bg"></div>
+          <div class="container hero-content hero-split">
+            <div class="hero-split-text">
+              <span class="hero-pill">🚚 شحن مجاني للطلبات فوق 1000 ج.م</span>
+              <h1>كمّل اللوك بالكارجو والتيشيرتات الأوفرسايز</h1>
+              <p>خصومات تصل إلى 27% على عروض اليوم + توصيل سريع خلال 24-48 ساعة لحد باب البيت.</p>
+              <div class="hero-cta-row">
+                <button class="btn-amz-primary" onclick="window.appActivateDeals()" type="button">شاهد عروض اليوم 🔥</button>
+              </div>
+            </div>
+            <div class="hero-split-visuals">
+              <img src="images/tshirt-pixel-arcade.jpg" alt="تيشيرت بيكسل أركيد" />
+              <img src="images/pants-cargo-tech.jpg" alt="بنطلون كارجو تيك" />
+            </div>
+          </div>
+        </div>
+
+        <button class="hero-arrow hero-prev" id="heroPrevBtn" type="button" aria-label="السابق">‹</button>
+        <button class="hero-arrow hero-next" id="heroNextBtn" type="button" aria-label="التالي">›</button>
+        <div class="hero-dots" id="heroDots">
+          <button class="dot active" data-dot="0" type="button" aria-label="شريحة 1"></button>
+          <button class="dot" data-dot="1" type="button" aria-label="شريحة 2"></button>
+          <button class="dot" data-dot="2" type="button" aria-label="شريحة 3"></button>
+        </div>
+      </div>
+
+      <!-- Overlapping Amazon 4-Card Showcase -->
+      <div class="container showcase-grid">
+        <div class="showcase-card">
+          <h3>أقوى هوديز الرسومات</h3>
+          <div class="showcase-mini-grid">
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('hoodie-cyber-samurai')">
+              <img src="images/hoodie-cyber-samurai.jpg" alt="ساموراي" />
+              <span>سايبربانك</span>
+            </button>
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('hoodie-space-astronaut')">
+              <img src="images/hoodie-space-astronaut.jpg" alt="فضاء" />
+              <span>رائد فضاء</span>
+            </button>
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('hoodie-anime-mecha')">
+              <img src="images/hoodie-anime-mecha.jpg" alt="أنمي" />
+              <span>أنمي ميكا</span>
+            </button>
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('hoodie-dragon-flame')">
+              <img src="images/hoodie-dragon-flame.svg" alt="تنين" />
+              <span>تنين النار</span>
+            </button>
+          </div>
+          <button type="button" class="showcase-link" onclick="window.appFilterByCategory('hoodies')">تصفح كل الهوديز ←</button>
+        </div>
+
+        <div class="showcase-card">
+          <h3>تيشيرتات الألعاب والستريت</h3>
+          <div class="showcase-single">
+            <img src="images/tshirt-pixel-arcade.jpg" alt="تيشيرت بيكسل أركيد" onclick="window.appOpenProduct('tshirt-pixel-arcade')" />
+          </div>
+          <p class="showcase-caption">أوفرسايز قطن مصري 100% برسومات بيكسل وسكيت بورد تبدأ من 360 ج.م</p>
+          <button type="button" class="showcase-link" onclick="window.appFilterByCategory('tshirts')">اكتشف التيشيرتات ←</button>
+        </div>
+
+        <div class="showcase-card">
+          <h3>كمّل الطقم الكاجوال</h3>
+          <div class="showcase-mini-grid">
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('jacket-varsity-wolf')">
+              <img src="images/jacket-varsity-wolf.svg" alt="جاكيت فاريستي" />
+              <span>فاريستي الذئب</span>
+            </button>
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('pants-cargo-tech')">
+              <img src="images/pants-cargo-tech.jpg" alt="كارجو" />
+              <span>بنطلون كارجو</span>
+            </button>
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('hoodie-graffiti-tiger')">
+              <img src="images/hoodie-graffiti-tiger.svg" alt="جرافيتي" />
+              <span>نمر جرافيتي</span>
+            </button>
+            <button type="button" class="mini-tile" onclick="window.appOpenProduct('cap-street-graffiti')">
+              <img src="images/cap-street-graffiti.svg" alt="كاب" />
+              <span>كاب سناب باك</span>
+            </button>
+          </div>
+          <button type="button" class="showcase-link" onclick="window.appResetFilters()">شاهد الكولكشن الكامل ←</button>
+        </div>
+
+        <div class="showcase-card showcase-promo-card">
+          <h3>خصم فوري 15% على طلبك</h3>
+          <div class="promo-box-highlight">
+            <span class="promo-code-label">استخدم الكود عند الدفع</span>
+            <strong class="promo-code-value">BOYS15</strong>
+            <p>يسري على جميع الهوديز والتيشيرتات + شحن مجاني للطلبات فوق 1000 ج.م</p>
+            <button type="button" class="btn-amz-primary full-w" id="copyPromoCardBtn">نسخ الكود وتصفح العروض</button>
+          </div>
+          <div class="trust-mini-row">
+            <span>✅ معاينة قبل الاستلام</span>
+            <span>🔄 استبدال 14 يوم</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Deals Strip -->
+    <section class="container deals-strip-section" id="dealsSection">
+      <div class="section-header-row">
+        <div class="deals-title-group">
+          <h2>⚡ عروض اليوم الخاطفة للأولاد</h2>
+          <span class="deals-countdown">ينتهي العرض خلال: <strong id="dealTimer">04:45:19</strong></span>
+        </div>
+        <button class="text-link-btn" type="button" onclick="window.appActivateDeals()">عرض كل التخفيضات ←</button>
+      </div>
+      <div class="deals-scroller" id="dealsScroller">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Main Amazon Storefront Catalog (Sidebar + Grid) -->
+    <section class="container catalog-section" id="catalogSection">
+      <!-- Results Header & Sorting -->
+      <div class="results-toolbar">
+        <div class="results-info">
+          <h2 id="catalogHeading">كل ملابس الأولاد والهوديز</h2>
+          <span class="results-count" id="resultsCountText">جاري التحميل...</span>
+          <div class="active-chips" id="activeChips"></div>
+        </div>
+        <div class="results-controls">
+          <button class="mobile-filter-toggle" id="mobileFilterBtn" type="button">⚙️ تصفية النتائج</button>
+          <label class="sort-label" for="sortSelect">ترتيب حسب:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">الأكثر تميزاً</option>
+            <option value="bestseller">الأكثر مبيعاً</option>
+            <option value="rating">الأعلى تقييماً</option>
+            <option value="price_asc">السعر: من الأقل للأعلى</option>
+            <option value="price_desc">السعر: من الأعلى للأقل</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="sidebar-mobile-head">
+            <h3>تصفية المنتجات</h3>
+            <button type="button" id="closeMobileFilterBtn">✕</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>القسم</h4>
+            <ul class="filter-list" id="categoryFilterList">
+              <li><button type="button" class="filter-opt active" data-cat="all">كل الأقسام</button></li>
+              <li><button type="button" class="filter-opt" data-cat="hoodies">هوديز برسومات</button></li>
+              <li><button type="button" class="filter-opt" data-cat="tshirts">تيشيرتات جرافيك</button></li>
+              <li><button type="button" class="filter-opt" data-cat="jackets">جواكت وبومبر</button></li>
+              <li><button type="button" class="filter-opt" data-cat="pants">بناطيل كارجو</button></li>
+              <li><button type="button" class="filter-opt" data-cat="accessories">كابات وإكسسوارات</button></li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h4>توصيل سريع</h4>
+            <label class="checkbox-row">
+              <input type="checkbox" id="primeOnlyCheckbox" />
+              <span class="prime-pill">⚡ برايم توصيل مجاني غداً</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="dealsOnlyCheckbox" />
+              <span>🔥 عروض وتخفيضات فقط</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <h4>المقاس / السن (ولادي)</h4>
+            <div class="size-chips-grid" id="sizeFilterGrid">
+              <button type="button" class="size-filter-chip active" data-size="all">الكل</button>
+              <button type="button" class="size-filter-chip" data-size="XS (8-10 سنين)">8-10 سنين</button>
+              <button type="button" class="size-filter-chip" data-size="S (10-12 سنة)">10-12 سنة</button>
+              <button type="button" class="size-filter-chip" data-size="M (12-14 سنة)">12-14 سنة</button>
+              <button type="button" class="size-filter-chip" data-size="L (شبابي)">L شبابي</button>
+              <button type="button" class="size-filter-chip" data-size="XL (شبابي كبير)">XL شبابي</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>نطاق السعر</h4>
+            <ul class="filter-list" id="priceFilterList">
+              <li><button type="button" class="filter-opt active" data-price="all">كل الأسعار</button></li>
+              <li><button type="button" class="filter-opt" data-price="0-500">أقل من 500 ج.م</button></li>
+              <li><button type="button" class="filter-opt" data-price="500-850">من 500 إلى 850 ج.م</button></li>
+              <li><button type="button" class="filter-opt" data-price="850-9999">أكثر من 850 ج.م</button></li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h4>تقييم العملاء</h4>
+            <ul class="filter-list" id="ratingFilterList">
+              <li><button type="button" class="filter-opt active" data-rating="0">كل التقييمات</button></li>
+              <li><button type="button" class="filter-opt" data-rating="4.8">★★★★★ 4.8 فأكثر</button></li>
+              <li><button type="button" class="filter-opt" data-rating="4">★★★★☆ 4.0 فأكثر</button></li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-reset-filters" id="resetFiltersBtn">إعادة ضبط كل الفلاتر</button>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="products-area">
+          <div class="products-grid" id="productsGrid">
+            <!-- Populated by JS -->
+          </div>
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">🔍</div>
+            <h3>لم نجد منتجات مطابقة لبحثك</h3>
+            <p>جرب مسح بعض الفلاتر أو البحث بكلمة أخرى مثل "هودي" أو "ساموراي" أو "بيكسل".</p>
+            <button type="button" class="btn-amz-primary" onclick="window.appResetFilters()">عرض كل المنتجات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Amazon-Style Footer -->
+  <footer class="amz-footer">
+    <button type="button" class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+      العودة إلى الأعلى ↑
+    </button>
+    <div class="container footer-cols">
+      <div>
+        <h4>تعرّف على دريب زون</h4>
+        <ul>
+          <li>متجر متخصص في ملابس الأولاد فقط (8 - 18 سنة)</li>
+          <li>خامات قطن ميلتون وجيرسي فائقة الجودة</li>
+          <li>طباعة DTF ورسومات جرافيك أصلية</li>
+        </ul>
+      </div>
+      <div>
+        <h4>خدمة العملاء والتوصيل</h4>
+        <ul>
+          <li>توصيل لجميع محافظات مصر خلال 24-48 ساعة</li>
+          <li>الدفع عند الاستلام مع إمكانية المعاينة</li>
+          <li>استبدال واسترجاع مجاني خلال 14 يوماً</li>
+        </ul>
+      </div>
+      <div>
+        <h4>أقسام المتجر</h4>
+        <ul>
+          <li><a href="#catalogSection" onclick="window.appFilterByCategory('hoodies')">هوديز برسومات</a></li>
+          <li><a href="#catalogSection" onclick="window.appFilterByCategory('tshirts')">تيشيرتات جرافيك</a></li>
+          <li><a href="#catalogSection" onclick="window.appFilterByCategory('jackets')">جواكت فاريستي</a></li>
+          <li><a href="#catalogSection" onclick="window.appFilterByCategory('pants')">بناطيل كارجو</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>كود الخصم</h4>
+        <p class="footer-promo">استخدم كود <strong>BOYS15</strong> لخصم 15% أو <strong>DRIP10</strong> لخصم 10%.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>دريب زون | DripZone.eg — ملابس أولادي ستريت وير © 2026</span>
+    </div>
+  </footer>
+
+  <!-- Category Sidebar Drawer ("الكل") -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="nav-drawer hidden" id="navDrawer" aria-label="قائمة الأقسام">
+    <div class="nav-drawer-header">
+      <span>👋 أهلاً بك في دريب زون (ولادي فقط)</span>
+      <button type="button" id="closeNavDrawerBtn">✕</button>
+    </div>
+    <div class="nav-drawer-body">
+      <div class="drawer-section">
+        <h5>الأقسام الرئيسية</h5>
+        <button type="button" onclick="window.appFilterByCategory('all'); window.appCloseNavDrawer();">👕 كل ملابس الأولاد</button>
+        <button type="button" onclick="window.appFilterByCategory('hoodies'); window.appCloseNavDrawer();">🧥 هوديز برسومات وجرافيك</button>
+        <button type="button" onclick="window.appFilterByCategory('tshirts'); window.appCloseNavDrawer();">🎮 تيشيرتات أوفرسايز</button>
+        <button type="button" onclick="window.appFilterByCategory('jackets'); window.appCloseNavDrawer();">🐺 جواكت فاريستي وبومبر</button>
+        <button type="button" onclick="window.appFilterByCategory('pants'); window.appCloseNavDrawer();">👖 بناطيل كارجو تيك</button>
+        <button type="button" onclick="window.appFilterByCategory('accessories'); window.appCloseNavDrawer();">🧢 كابات سناب باك</button>
+      </div>
+      <div class="drawer-section">
+        <h5>اختيارات سريعة</h5>
+        <button type="button" onclick="window.appActivateDeals(); window.appCloseNavDrawer();">🔥 عروض اليوم الخاطفة</button>
+        <button type="button" onclick="window.appOpenOrdersModal(); window.appCloseNavDrawer();">📦 تتبع طلباتي</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="cart-drawer hidden" id="cartDrawer" aria-label="عربة التسوق">
+    <div class="cart-drawer-header">
+      <h3>🛒 عربة التسوق (<span id="drawerCartCount">0</span>)</h3>
+      <button type="button" id="closeCartBtn">✕</button>
+    </div>
+    <div class="free-shipping-bar" id="freeShippingBar">
+      <!-- Updated dynamically -->
+    </div>
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Populated by JS -->
+    </div>
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="promo-input-row">
+        <input type="text" id="cartPromoInput" placeholder="أدخل كود الخصم (مثل BOYS15)" />
+        <button type="button" id="applyPromoBtn">تطبيق</button>
+      </div>
+      <div class="cart-summary-rows">
+        <div class="summary-line"><span>المجموع الفرعي:</span><strong id="cartSubtotalVal">0 ج.م</strong></div>
+        <div class="summary-line discount-line hidden" id="cartDiscountRow"><span>الخصم (<span id="appliedPromoTag"></span>):</span><strong id="cartDiscountVal">0 ج.م</strong></div>
+        <div class="summary-line"><span>الشحن:</span><strong id="cartShippingVal">60 ج.م</strong></div>
+        <div class="summary-line total-line"><span>الإجمالي الكلي:</span><strong id="cartTotalVal">0 ج.م</strong></div>
+      </div>
+      <button type="button" class="btn-amz-primary full-w checkout-launch-btn" id="proceedCheckoutBtn">
+        إتمام الطلب والشراء
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal (Amazon Product Page Experience) -->
+  <div class="modal-backdrop hidden" id="productModalBackdrop">
+    <div class="modal-dialog product-modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-x" id="closeProductModalBtn">✕</button>
+      <div id="productModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModalBackdrop">
+    <div class="modal-dialog checkout-modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-x" id="closeCheckoutModalBtn">✕</button>
+      <div id="checkoutModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders History Modal -->
+  <div class="modal-backdrop hidden" id="ordersModalBackdrop">
+    <div class="modal-dialog orders-modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-x" id="closeOrdersModalBtn">✕</button>
+      <div class="orders-modal-head">
+        <h2>📦 سجل طلباتي وحالة الشحن</h2>
+        <p>جميع طلباتك المسجلة على متجر دريب زون</p>
+      </div>
+      <div id="ordersModalBody" class="orders-list-wrap">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Governorate Location Modal -->
+  <div class="modal-backdrop hidden" id="locationModalBackdrop">
+    <div class="modal-dialog location-modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-x" id="closeLocationModalBtn">✕</button>
+      <h3>📍 اختر محافظة التوصيل</h3>
+      <p>تحديد محافظتك يساعدنا في حساب سرعة توصيل برايم</p>
+      <div class="city-grid" id="cityGrid">
+        <button type="button" class="city-btn active" data-city="القاهرة">القاهرة (توصيل غداً ⚡)</button>
+        <button type="button" class="city-btn" data-city="الجيزة">الجيزة (توصيل غداً ⚡)</button>
+        <button type="button" class="city-btn" data-city="الإسكندرية">الإسكندرية (24-48 ساعة)</button>
+        <button type="button" class="city-btn" data-city="المنصورة">المنصورة (48 ساعة)</button>
+        <button type="button" class="city-btn" data-city="طنطا">طنطا (48 ساعة)</button>
+        <button type="button" class="city-btn" data-city="أسيوط">أسيوط (2-3 أيام)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="products-data.js"></script>
+  <script src="local-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

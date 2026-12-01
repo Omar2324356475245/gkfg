@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eceff3"/>
+    </radialGradient>
+    <linearGradient id="oliveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a6b4d"/>
+      <stop offset="60%" stop-color="#48573d"/>
+      <stop offset="100%" stop-color="#394630"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1e293b" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <!-- Boxy Sleeves -->
+    <path d="M195 130 L92 188 L112 288 L182 252 L185 215 Z" fill="url(#oliveGrad)"/>
+    <path d="M405 130 L508 188 L488 288 L418 252 L415 215 Z" fill="url(#oliveGrad)"/>
+    <!-- Torso -->
+    <path d="M195 130 Q300 158 405 130 L422 230 L418 485 L182 485 L178 230 Z" fill="url(#oliveGrad)"/>
+    <!-- Crew Collar -->
+    <path d="M242 128 Q300 168 358 128 Q300 144 242 128 Z" fill="#2c3625"/>
+    <path d="M236 128 Q300 174 364 128" fill="none" stroke="#3c4932" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <!-- Graphic: Cartoon Lightning Skateboarder -->
+  <g transform="translate(300,292)">
+    <circle cx="0" cy="0" r="78" fill="#1f2937" opacity="0.2"/>
+    <!-- Skateboard Deck -->
+    <rect x="-78" y="34" width="156" height="22" rx="11" transform="rotate(-12)" fill="#facc15" stroke="#111827" stroke-width="4"/>
+    <circle cx="-46" cy="54" r="11" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+    <circle cx="46" cy="34" r="11" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+    <!-- Dynamic Bolt -->
+    <polygon points="10,-72 -32,-4 2,-4 -14,52 38,-18 6,-18" fill="#fde047" stroke="#111827" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Speed lines -->
+    <path d="M-82 -24 L-52 -24 M-90 0 L-60 0 M54 -36 L82 -36" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

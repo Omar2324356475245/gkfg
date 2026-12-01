@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eceff3"/>
+    </radialGradient>
+    <linearGradient id="navyBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M230 105 C240 60, 360 60, 370 105 L388 152 C350 175, 250 175, 212 152 Z" fill="#172554"/>
+    <path d="M245 102 C255 75, 345 75, 355 102 C345 138, 255 138, 245 102 Z" fill="#0b132b"/>
+    <path d="M200 145 L112 228 L88 395 L138 408 L175 268 L185 215 Z" fill="url(#navyBody)"/>
+    <path d="M400 145 L488 228 L512 395 L462 408 L425 268 L415 215 Z" fill="url(#navyBody)"/>
+    <rect x="86" y="388" width="54" height="26" rx="6" transform="rotate(14 113 401)" fill="#0f172a"/>
+    <rect x="460" y="388" width="54" height="26" rx="6" transform="rotate(-14 487 401)" fill="#0f172a"/>
+    <path d="M200 145 Q300 172 400 145 L425 225 L418 485 L182 485 L175 225 Z" fill="url(#navyBody)"/>
+    <rect x="182" y="468" width="236" height="32" rx="6" fill="#0f172a"/>
+    <path d="M276 154 L272 222" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M324 154 L328 222" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M215 375 L385 375 L402 456 L198 456 Z" fill="#111c3d" stroke="#1e40af" stroke-width="2"/>
+  </g>
+  <!-- Graphic: Electric Storm Lightning -->
+  <g transform="translate(300,268)" filter="url(#neon)">
+    <polygon points="16,-76 -36,4 0,4 -18,76 44,-10 8,-10" fill="#38bdf8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="12,-58 -22,-2 4,-2 -10,56 30,-6 4,-6" fill="#fde047"/>
+    <path d="M-64 -24 L-38 -14 L-52 8 M66 -12 L42 0 L58 22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
